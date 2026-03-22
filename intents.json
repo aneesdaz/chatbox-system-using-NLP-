@@ -1,0 +1,44 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good evening"],
+      "responses": ["Hello! How can I assist you today?", "Hi there! Ask me anything."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you", "Goodbye", "Catch you later"],
+      "responses": ["Goodbye! Have a great day!", "See you soon!"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["Thanks", "Thank you", "Thanks a lot"],
+      "responses": ["You're welcome!", "Happy to help!"]
+    },
+    {
+      "tag": "about_bot",
+      "patterns": ["Who are you?", "What are you?", "Tell me about yourself"],
+      "responses": ["I am an AI-powered chatbot built using NLP and machine learning."]
+    },
+    {
+      "tag": "phishing_help",
+      "patterns": [
+        "Check this URL",
+        "Is this website safe?",
+        "Detect phishing site",
+        "Analyze this link"
+      ],
+      "responses": [
+        "Please provide the URL. I will analyze it using the phishing detection model."
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": [
+        "I'm not sure about that, but I can try to help!",
+        "Let me think about that..."
+      ]
+    }
+  ]
+}

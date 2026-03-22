@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Cyber Chatbot</title>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: "Courier New", monospace;
+            background: black;
+            color: #00ff00;
+        }
+
+        /* Chat container */
+        #chat-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 500px;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #00ff00;
+            box-shadow: 0 0 20px #00ff00;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #chatbox {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        input {
+            padding: 10px;
+            background: black;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            outline: none;
+            width: 70%;
+        }
+
+        button {
+            padding: 10px;
+            background: black;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00ff00;
+            color: black;
+        }
+
+        .user { color: cyan; }
+        .bot { color: #00ff00; }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Chat UI -->
+<div id="chat-container">
+    <h3>⚡ CYBER AI ⚡</h3>
+
+    <div id="chatbox"></div>
+
+    <div>
+        <input type="text" id="userInput" placeholder="Enter command...">
+        <button onclick="sendMessage()">SEND</button>
+    </div>
+</div>
+
+<script>
+// ================= 3D BACKGROUND =================
+let scene = new THREE.Scene();
+let camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+let renderer = new THREE.WebGLRenderer();
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Create particles
+let geometry = new THREE.BufferGeometry();
+let vertices = [];
+
+for (let i = 0; i < 5000; i++) {
+    vertices.push(
+        (Math.random() - 0.5) * 2000,
+        (Math.random() - 0.5) * 2000,
+        (Math.random() - 0.5) * 2000
+    );
+}
+
+geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+
+let material = new THREE.PointsMaterial({ color: 0x00ff00 });
+let particles = new THREE.Points(geometry, material);
+
+scene.add(particles);
+camera.position.z = 500;
+
+// Animation loop
+function animate() {
+    requestAnimationFrame(animate);
+
+    particles.rotation.x += 0.0005;
+    particles.rotation.y += 0.0005;
+
+    renderer.render(scene, camera);
+}
+animate();
+
+// ================= CHAT FUNCTION =================
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    if(input.trim() === "") return;
+
+    let chatbox = document.getElementById("chatbox");
+
+    chatbox.innerHTML += "<p class='user'>[YOU]: " + input + "</p>";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: input})
+    })
+    .then(res => res.json())
+    .then(data => {
+        chatbox.innerHTML += "<p class='bot'>[AI]: " + data.response + "</p>";
+        chatbox.scrollTop = chatbox.scrollHeight;
+    });
+
+    document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>
